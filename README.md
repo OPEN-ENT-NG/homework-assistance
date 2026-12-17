@@ -5,11 +5,9 @@
 * Description : Application d'envoi de demandes d'aide aux devoirs
 
 # Documentation technique
-## Configuration du module dans le projet ong
+## Configuration du module
 
-Dans le fichier 'ent-core.json.template' du projet ong :
-
-Déclarer l'application homework-assistance dans `"external-modules"` :
+Extrait du fichier `backend/deployment/homework-assistance/conf.json.template` :
 <pre>
 	{
 	  "config": {
@@ -17,10 +15,19 @@ Déclarer l'application homework-assistance dans `"external-modules"` :
 		"kiamo": {
 		  "key": "${kiamo_key}",
 		  "server": "${kiamo_server}"
+		},
+		"services": {
+		  "Anglais": 80,
+		  "Philosophie": 81,
+		  "Français": 76,
+		  "Maths": 77,
+		  "Physique": 78
 		}
 	  }
 	}
 </pre>
+
+`services` associe chaque matière proposée dans le formulaire à l'identifiant du service correspondant dans Kiamo.
 
 Dans votre springboard, vous devez inclure des variables d'environnement : 
 <pre>
@@ -63,7 +70,7 @@ Pour ces utilisateurs, il est possible de :
 Une unique collection "homework-assistance" est utilisée.
 Un document de cette colection représente la configuration définie par les administrateurs pour les formulaires.
 
-Exemple de document de la collection "" :
+Exemple de document de la collection "homework-assistance" :
 <pre>
 	{
 	  "_id" : ObjectId("5e25b1b6107ab5b376bc99ba"),
@@ -108,7 +115,7 @@ Exemple de document de la collection "" :
 	}
 </pre>
 
-Description des champs d'un document de la collection "forum.categories" :
+Description des champs d'un document de la collection "homework-assistance" :
 <pre>
 	{
 	  "_id" : ObjectId("5e25b1b6107ab5b376bc99ba"),

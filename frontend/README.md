@@ -1,46 +1,137 @@
-# Getting Started with Create React App
+# App Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + Vite application. The package manager is **pnpm** (`preinstall` refuses npm and yarn).
 
-## Available Scripts
+## Install
 
-In the project directory, you can run:
+### With Docker
 
-### `npm start`
+Install all dependencies.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+./build.sh init
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+# alternatively
+./build.sh installDeps
+```
 
-### `npm test`
+### Without Docker
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Install all dependencies.
 
-### `npm run build`
+```bash
+./build.sh --no-docker init
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# or directly
+pnpm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Dev
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Start project
 
-### `npm run eject`
+Open your project with Vite Server + HMR at <http://localhost:4200>. API calls are proxied to the local platform (`http://localhost:8090`, or `VITE_LOCALHOST` from `.env`).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+pnpm dev
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# with docker
+./build.sh runLocal
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Troubleshoot "runLocal"
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```
+Emitted 'error' event on FSWatcher instance at:
+    at FSWatcher._handleError (file:///home/node/app/node_modules/.pnpm/vite@4.4.11_@types+node@20.8.5_sass@1.69.5/node_modules/vite/dist/node/chunks/dep-2b82a1ce.js:53792:10)
+    at NodeFsHandler._addToNodeFs (file:///home/node/app/node_modules/.pnpm/vite@4.4.11_@types+node@20.8.5_sass@1.69.5/node_modules/vite/dist/node/chunks/dep-2b82a1ce.js:52609:18) {
+  errno: -28,
+  syscall: 'watch',
+  code: 'ENOSPC',
+  path: '/home/node/app/.pnpm-store/v3/files/24/878cfc89bd0f0eab2c8fdfd08c240c94d8fb85da1427fe474e18d6c883ce78c8d27bd441ce38996a533a97f46e6cc58b532ab613831353b56b88f42c0cddf9',
+  filename: '/home/node/app/.pnpm-store/v3/files/24/878cfc89bd0f0eab2c8fdfd08c240c94d8fb85da1427fe474e18d6c883ce78c8d27bd441ce38996a533a97f46e6cc58b532ab613831353b56b88f42c0cddf9'
+}
+```
 
-## Learn More
+```
+# increase limit for number of file watchers reached
+sudo sysctl -w fs.inotify.max_user_watches=100000
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### [Server Options](https://vitejs.dev/config/server-options.html)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+You can change Vite Server by editing `vite.config.ts`
+
+```bash
+server: {
+  host: "0.0.0.0",
+  port: 4200,
+  open: true // open the page on <http://localhost:4200> when dev server starts.
+}
+```
+
+### Lint
+
+```bash
+pnpm lint
+
+# fix lint errors
+pnpm fix
+# or with docker
+./build.sh lintFixDocker
+```
+
+### Prettier
+
+```bash
+pnpm format
+
+# with docker
+./build.sh prettierDocker
+```
+
+### Global check eslint and prettier
+
+```bash
+./build.sh checkQualityCode
+```
+
+### Tests
+
+```bash
+pnpm test
+
+# with docker
+./build.sh runTest
+```
+
+### Lighthouse
+
+```bash
+pnpm lighthouse
+```
+
+### Pre-commit
+
+`pnpm run pre-commit` runs lint-staged (lint + prettier on staged files). No git hook is committed in this repository: run it manually, or add a husky hook in `frontend/.husky/`.
+
+## Build
+
+Vite Build (no TypeScript check: run `pnpm check-types` for it)
+
+```bash
+pnpm build
+
+# with docker
+./build.sh build
+```
+
+## Preview
+
+```bash
+pnpm preview
+```
+
+## License
+
+This project is licensed under the AGPL-3.0 license.
